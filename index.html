@@ -289,6 +289,7 @@
 <script>
 // Project data
 const projects = [
+  {name:"DeepManga",lang:"HTML",desc:"A deep manga reader & discovery platform. Browse, explore, and dive into manga collections.",url:"https://github.com/a2ngell/DeepManga",stars:0,tag:"new"},
   {name:"LSDarkAio-Zed",lang:"Lua",desc:"LegendSense Darkaio Zed — high-performance Lua script for League of Legends champion automation.",url:"https://github.com/a2ngell/LSDarkAio-Zed",stars:0},
   {name:"DarkAio-v9",lang:"C++",desc:"The 9th iteration of the DarkAio engine. Large-scale C++ project for game scripting & automation.",url:"https://github.com/a2ngell/DarkAio-v9",stars:0},
   {name:"mybasicproxychecker",lang:"C#",desc:"Basic proxy checker with built-in scraping. Validate and filter proxy lists efficiently.",url:"https://github.com/a2ngell/mybasicproxychecker",stars:0},
@@ -301,7 +302,7 @@ projects.forEach(p => {
   const card = document.createElement('div');
   card.className = 'project-card';
   card.innerHTML = `
-    <div class="lang">${p.lang}</div>
+    <div class="lang">${p.lang} ${p.tag === 'new' ? '<span style="color:var(--accent);font-size:9px;margin-left:8px;">NEW</span>' : ''}</div>
     <h3>${p.name}</h3>
     <p>${p.desc}</p>
     <div class="footer">
