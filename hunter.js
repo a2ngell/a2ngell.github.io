@@ -89,17 +89,22 @@ function resize(){
  bg.width=innerWidth*scale;bg.height=innerHeight*scale;sky.setTransform(scale,0,0,scale,0,0)
  ambient();drawHunter()
 }
-function point(e){
- const box=stage.getBoundingClientRect()
- tx=max(-1,min(1,(e.clientX-box.left)/box.width*2-1))
- ty=max(-1,min(1,(e.clientY-box.top)/box.height*2-1))
+function track(e){
+ mouseX=e.clientX
+ mouseY=e.clientY
  tracking=true
 }
-addEventListener('pointermove',e=>{mouseX=e.clientX;mouseY=e.clientY})
-stage.onpointermove=point
-stage.onpointerdown=e=>{point(e);age=0}
-stage.onpointerleave=stage.onpointercancel=()=>tracking=false
-stage.onpointerup=e=>{if(e.pointerType!=='mouse')tracking=false}
+function release(){
+ tracking=false
+ mouseX=mouseY=-500
+}
+addEventListener('pointermove',track)
+addEventListener('pointerdown',track)
+document.documentElement.addEventListener('pointerleave',release)
+addEventListener('pointercancel',release)
+addEventListener('blur',release)
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')release()})
+stage.onpointerdown=()=>{age=0}
 stage.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();age=0}}
 addEventListener('resize',resize)
 resize()
@@ -108,9 +113,14 @@ function frame(now){
  requestAnimationFrame(frame)
  if(!active||now-last<42)return
  const dt=min(.08,(now-last)/1000);last=now;t+=dt;age+=dt
- if(!tracking){tx=.64*sin(t*1.25);ty=.44*sin(t*1.8)}
+ const box=stage.getBoundingClientRect()
+ if(tracking){
+  // The eyes sit on row 31 of the 44-row portrait.
+  tx=Math.tanh((mouseX-box.left-box.width/2)/(box.width*.4))
+  ty=Math.tanh((mouseY-box.top-box.height*31/44)/(box.height*.56))
+ }else{tx=.64*sin(t*1.25);ty=.44*sin(t*1.8)}
  px+=(tx-px)*.31;py+=(ty-py)*.31
- if(stage.getBoundingClientRect().bottom>0)drawHunter()
+ if(box.bottom>0)drawHunter()
  if(now-lastBg>82){ambient();lastBg=now}
 }
 requestAnimationFrame(frame)
