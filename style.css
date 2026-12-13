@@ -1,29 +1,21 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--red:#ff474d;--line:#2a292e;--soft:#aaa7ac;--mono:ui-monospace,Consolas,monospace}
 body{margin:auto;background:#080809;color:#f6f2ef;font:16px Arial,sans-serif;width:min(1120px,91%)}
-a,button{color:inherit;text-decoration:none;transition:color .2s}
-a:hover,button:hover,em,h2 span{color:var(--red)}
+a{color:inherit;text-decoration:none;transition:color .2s}
+a:hover,em,h2 span{color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-header,footer,nav,.brand,.strip,.controls,.intro,.links,.project,#skills{display:flex;align-items:center;justify-content:space-between}
+header,footer,nav,.brand,.strip,.intro,.links,.project,#skills{display:flex;align-items:center;justify-content:space-between}
 header{padding:23px 0;border-bottom:1px solid var(--line)}
 .brand{font:700 20px var(--mono);gap:10px;letter-spacing:-1px}
 nav,.links{gap:28px;font-size:14px}
 #hunter{margin:26px 0 0;scroll-margin:20px}
-.strip,.controls,button,footer,.project span,em,#skills p{font:13px var(--mono);color:var(--soft)}
+.strip,footer,.project span,em,#skills p{font:13px var(--mono);color:var(--soft)}
 em{color:var(--red)}
 .strip{letter-spacing:2px}
 h1{font:inherit;margin:0;color:#eee}
 #stage{position:relative;cursor:crosshair;overflow:hidden;margin:18px 0;background:#080809;touch-action:pan-y}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#080809,transparent 12% 88%,#080809),repeating-linear-gradient(transparent 0 3px,#0002 3px 4px)}
 canvas{display:block;width:100%}
-pre{position:absolute;top:0;left:0;color:var(--red);font:bold 10px/10px 'Courier New',monospace;transform-origin:0 0;margin:0}
-button{cursor:pointer;border:0;background:none;padding:10px;min-height:42px}
-button[aria-pressed=true]{color:var(--red)}
-#focusMode{font-size:22px;padding-right:2px}
-#help{margin-right:auto}
-.expanded{overflow:hidden}
-.expanded #hunter{position:fixed;inset:0;z-index:1;background:#080809;margin:0;padding:4%;display:flex;flex-direction:column;justify-content:center;overflow:auto}
-.expanded #stage{flex-shrink:0;touch-action:none;width:min(100%,210dvh);align-self:center}
 .intro{border-top:1px solid var(--line);padding:36px 0 72px;gap:26px}
 h2,p{margin:0}h2{letter-spacing:-1px;font-size:26px}
 .intro h2{font-size:clamp(36px,5vw,58px);letter-spacing:-.06em}
@@ -43,10 +35,8 @@ small{display:block;font:15px/1.5 Arial,sans-serif;margin-top:6px}
 .intro{padding:30px 0 48px}
 .project{gap:12px}.project span{display:none}
 nav{gap:15px;font-size:13px}.brand{font-size:16px;gap:4px}
-.strip,.controls,button,footer{font-size:11px;letter-spacing:0}
-button{padding:6px}#stage{margin:32px 0}
+.strip,footer{font-size:11px;letter-spacing:0}
 canvas{width:134%;margin-left:-17%}
-#help{max-width:48%;line-height:1.5}
 }
 @media(max-width:365px){nav a:nth-child(2){display:none}}
 #ambient{position:fixed;inset:0;width:100%;height:100%;margin:0;pointer-events:none;z-index:-1}
