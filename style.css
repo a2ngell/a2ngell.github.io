@@ -45,3 +45,5 @@ canvas{width:134%;margin-left:-17%}
 .project:hover{background:linear-gradient(90deg,transparent,#ff384309,transparent)}
 #portrait{filter:drop-shadow(0 0 8px #f2232925)}
 @media(max-width:750px){#portrait{width:126%;margin-left:-13%}}
+#trail{position:fixed;top:0;left:0;margin:0;pointer-events:none;z-index:-1;will-change:transform}
+#trail[hidden]{display:none}

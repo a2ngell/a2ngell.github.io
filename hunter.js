@@ -65,6 +65,30 @@ function drawHunter(){
   }
  }
 }
+// Keep pointer redraws local, independent of the slow background wave.
+const trail=document.createElement('canvas')
+trail.id='trail'
+trail.setAttribute('aria-hidden','true')
+bg.after(trail)
+const brush=trail.getContext('2d'),radius=170
+function drawTrail(){
+ if(!tracking){trail.hidden=true;return}
+ trail.hidden=false
+ const left=Math.round(mouseX)-radius,top=Math.round(mouseY)-radius
+ trail.style.transform='translate3d('+left+'px,'+top+'px,0)'
+ brush.clearRect(0,0,2*radius,2*radius)
+ brush.fillStyle='#ff424a'
+ for(let x=Math.ceil(left/13)*13;x<left+2*radius;x+=13){
+  for(let y=Math.ceil(top/16)*16;y<top+2*radius;y+=16){
+   const dx=x-mouseX,dy=y-mouseY,r=sqrt(dx*dx+dy*dy)
+   if(r>=radius)continue
+   const near=exp(-r*.012)*min(1,(radius-r)/48)
+   brush.globalAlpha=near*.72
+   const offset=near*19*sin(r*.055-t*8)/(r+1)
+   brush.fillText(':~+x*'[min(4,floor(rnd(x,y)*2+near*3))],x-left+offset*dx,y-top+offset*dy)
+  }
+ }
+}
 function ambient(){
  const w=bg.clientWidth,h=bg.clientHeight
  sky.clearRect(0,0,w,h)
@@ -74,19 +98,22 @@ function ambient(){
  for(let x=0;x<w;x+=13*step){
   const wave=h*(.54+.17*sin(x*.005+t*.29)+.07*sin(x*.009-t*.35))
   for(let y=0;y<h+16;y+=16*step){
-   const u=rnd(x,y),dx=x-mouseX,dy=y-mouseY,r=hypot(dx,dy)
-   const near=exp(-r*.012),band=abs(y-wave+scroll)
+   const u=rnd(x,y)
+   const band=abs(y-wave+scroll)
    const glow=exp(-band*.012)*(.25+.75*Math.pow(abs(2*x/w-1),2))
-   const intensity=.035+u*.045+glow*.36+near*.42
+   const intensity=.035+u*.045+glow*.36
    sky.fillStyle='rgba(244,72,79,'+intensity+')'
-   const displace=near*24*sin(r*.055-t*2)
-   sky.fillText('..:~+x*'[min(6,floor(u*3+glow*3+near*3))],x+displace*dx/(r+1),y+displace*dy/(r+1)+3*sin(x*.025+t*.45))
+   sky.fillText('..:~+x*'[min(6,floor(u*3+glow*3))],x,y+3*sin(x*.025+t*.45))
   }
  }
 }
 function resize(){
  const scale=min(2,devicePixelRatio)
  bg.width=innerWidth*scale;bg.height=innerHeight*scale;sky.setTransform(scale,0,0,scale,0,0)
+ trail.width=trail.height=2*radius*scale
+ trail.style.width=trail.style.height=2*radius+'px'
+ brush.setTransform(scale,0,0,scale,0,0)
+ brush.font='12px monospace'
  ambient();drawHunter()
 }
 function track(e){
@@ -111,7 +138,7 @@ resize()
 let last=0,lastBg=0
 function frame(now){
  requestAnimationFrame(frame)
- if(!active||now-last<42)return
+ if(!active)return
  const dt=min(.08,(now-last)/1000);last=now;t+=dt;age+=dt
  const box=stage.getBoundingClientRect()
  if(tracking){
@@ -119,8 +146,10 @@ function frame(now){
   tx=Math.tanh((mouseX-box.left-box.width/2)/(box.width*.4))
   ty=Math.tanh((mouseY-box.top-box.height*31/44)/(box.height*.56))
  }else{tx=.64*sin(t*1.25);ty=.44*sin(t*1.8)}
- px+=(tx-px)*.31;py+=(ty-py)*.31
+ const follow=tracking?1:1-exp(-dt*12)
+ px+=(tx-px)*follow;py+=(ty-py)*follow
+ drawTrail()
  if(box.bottom>0)drawHunter()
- if(now-lastBg>82){ambient();lastBg=now}
+ if(now-lastBg>65){ambient();lastBg=now}
 }
 requestAnimationFrame(frame)
